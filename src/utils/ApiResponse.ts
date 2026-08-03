@@ -13,7 +13,7 @@ const error = (res: Response, statusCode: number, message: string, error: any) =
     success: false,
     statusCode,
     message,
-    stack: process.env.NODE_ENV === 'development' ? error.stack : undefined,
+    stack: error.stack,
   })
 }
 
