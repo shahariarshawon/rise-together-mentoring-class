@@ -1,4 +1,5 @@
 import { response, type Response } from 'express'
+import { env } from '../config/env.js'
 
 const success = (res: Response, statusCode: number, message: string, data: any) => {
   return res.status(statusCode).json({
@@ -13,7 +14,7 @@ const error = (res: Response, statusCode: number, message: string, error: any) =
     success: false,
     statusCode,
     message,
-    stack: error.stack,
+    ...(env.nodeEnv === 'development' && { stack: error.stack }),
   })
 }
 

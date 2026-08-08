@@ -23,5 +23,14 @@ app.get('/', (req: Request, res: Response) => {
   })
 })
 
+// setTimeout(() => {
+//   Promise.reject('this is reject').catch((error) => {
+//     console.log(error)
+//   })
+// }, 5000)
+setTimeout(() => {
+  Promise.reject('this is reject')
+}, 5000)
+
 app.use(notFound)
 app.use(globalErrorHandler)
