@@ -6,6 +6,7 @@ const router: Router = Router()
 const moduleRouter = [
   {
     path: '/auth',
+
     router: authRoutes,
   },
   //   {

@@ -1,0 +1,10 @@
+model products {
+  id          String @id @default(uuid())
+  userId      String
+  name        String
+  slug        String @unique
+  price       Int
+  category    String
+  description String
+  users       Users  @relation(fields: [userId], references: [id])
+}

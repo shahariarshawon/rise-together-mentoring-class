@@ -2,6 +2,8 @@ import { app } from './app.js'
 import dotenv from 'dotenv'
 import { env } from './config/env.js'
 import http, { type Server } from 'http'
+import { connectDatabase, prisma } from './lib/prisma.js'
+import { transporter } from './config/mail.js'
 
 dotenv.config()
 
@@ -11,7 +13,16 @@ let server: Server
 
 const bootstrap = async () => {
   try {
-    const httpServer = http.createServer()
+    connectDatabase()
+
+    try {
+      await transporter.verify()
+      console.log('Server is ready to take our messages')
+    } catch (err) {
+      console.error('Verification failed:', err)
+    }
+
+    const httpServer = http.createServer(app)
 
     server = httpServer.listen(port, () => {
       console.log('http server is running')
