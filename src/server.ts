@@ -4,6 +4,8 @@ import { env } from './config/env.js'
 import http, { type Server } from 'http'
 import { connectDatabase, prisma } from './lib/prisma.js'
 import { transporter } from './config/mail.js'
+import { connectRedis } from './lib/redis.js'
+// import { emailWorker } from './workers/email.worker.js'
 
 dotenv.config()
 
@@ -14,6 +16,7 @@ let server: Server
 const bootstrap = async () => {
   try {
     connectDatabase()
+    await connectRedis()
 
     try {
       await transporter.verify()
@@ -25,12 +28,13 @@ const bootstrap = async () => {
     const httpServer = http.createServer(app)
 
     server = httpServer.listen(port, () => {
-      console.log('http server is running')
+      console.log('http server is running',port)
     })
 
     // gracefully shutdown
     process.on('SIGTERM', () => {
       server.close(() => {
+        // await emailWorker.close()
         console.log('sigterm gracefully shutdown!')
         process.exit(0)
       })
