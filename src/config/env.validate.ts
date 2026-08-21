@@ -10,6 +10,12 @@ const envSchema = z.object({
   SMTP_HOST: z.string(),
   SMTP_PORT: z.string(),
   SMTP_FROM: z.string(),
+
+  // payment
+  SSL_STORE_ID:z.string(),
+  SSL_STORE_PASSWORD:z.string(),
+  SSL_IS_LIVE:z.string().default("false"),
+  BACKEND_URL: z.string().url()
 })
 
 export const envValidate = () => {

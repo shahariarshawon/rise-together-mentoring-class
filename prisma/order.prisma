@@ -1,0 +1,12 @@
+model Order {
+  id        String      @id @default(uuid())
+  userId    String
+  amount    Decimal     @db.Decimal(10, 2)
+  currency  String      @default("BDT")
+  status    OrderStatus @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  user    Users    @relation(fields: [userId], references: [id])
+  payment Payment?
+}

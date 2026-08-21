@@ -1,9 +1,9 @@
-import dotenv from 'dotenv'
-import { envValidate } from './env.validate.js'
+import dotenv from "dotenv";
+import { envValidate } from "./env.validate.js";
 
-dotenv.config()
+dotenv.config();
 
-const envVariables = envValidate()
+const envVariables = envValidate();
 
 export const env = {
   port: envVariables.PORT,
@@ -15,4 +15,8 @@ export const env = {
   smtpHost: envVariables.SMTP_HOST,
   smtpPort: envVariables.SMTP_PORT,
   smtpFrom: envVariables.SMTP_FROM,
-}
+  sslStoreID: envVariables.SSL_STORE_ID,
+  sslStorePassword: envVariables.SSL_STORE_PASSWORD,
+  sslIsLive: envVariables.SSL_IS_LIVE === "true",
+  backendURL: envVariables.BACKEND_URL,
+};

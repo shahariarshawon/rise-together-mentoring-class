@@ -7,4 +7,5 @@ model Users {
   bio      String?
 
   products products[]
+  orders   Order[]
 }
